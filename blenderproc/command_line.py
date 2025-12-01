@@ -165,10 +165,12 @@ def cli():
         used_environment["INSIDE_OF_THE_INTERNAL_BLENDER_PYTHON_ENVIRONMENT"] = "1"
 
         # Install blender, if not already done
-        custom_blender_path, blender_install_path = InstallUtility.determine_blender_install_path(args)
-        blender_run_path, major_version = InstallUtility.make_sure_blender_is_installed(custom_blender_path,
-                                                                                        blender_install_path,
-                                                                                        args.reinstall_blender)
+        # custom_blender_path, blender_install_path = InstallUtility.determine_blender_install_path(args)
+        # blender_run_path, major_version = InstallUtility.make_sure_blender_is_installed(custom_blender_path,
+        #                                                                                 args.reinstall_blender)
+        blender_run_path = os.environ.get("BLENDER_PATH") 
+        major_version = os.environ.get("BLENDER_VERSION")
+        
         # If pip update is forced, remove pip package cache
         if args.force_pip_update:
             SetupUtility.clean_installed_packages_cache(os.path.dirname(blender_run_path), major_version)
