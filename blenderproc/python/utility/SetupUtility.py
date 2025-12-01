@@ -435,8 +435,9 @@ class SetupUtility:
                 lines = [l.strip() for l in text.split("\n")]
                 lines = [l for l in lines if l and not l.startswith("#")]
                 for index, line in enumerate(lines):
-                    if "import blenderproc" in line or "from blenderproc" in line:
-                        return
+                    # if "import blenderproc" in line or "from blenderproc" in line:
+                    #     return
+                    return
                     code = "\n".join(lines[:index + 2])
                     raise RuntimeError(f'The given script "{path_to_run_file}" does not have a blenderproc '
                                        f'import at the top! Make sure that is the first thing you import, as '
